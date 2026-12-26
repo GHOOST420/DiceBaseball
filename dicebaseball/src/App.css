@@ -225,6 +225,61 @@ button:disabled {
     color: white;
     font-weight: bold;
     letter-spacing: 0.8px;
+    text-shadow: 0 0 4px #f4c95d, 0 0 10px #f4c95d, 0 0 20px rgba(244, 201, 93, 0.9);
+}
+
+.home-run-ball {
+    position: fixed;
+    top: 52%;
+    left: 50%;
+    z-index: 120;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 27%, #ffffff 0 10%, #f7f7f7 38%, #d1d1d1 100%);
+    box-shadow: inset -7px -8px 10px rgba(120, 120, 120, 0.25), 0 0 12px rgba(255, 255, 255, 0.9), 0 0 28px rgba(244, 201, 93, 0.8);
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.2);
+    animation: home-run-ball-flight 1.25s cubic-bezier(0.2, 0.75, 0.35, 1) forwards;
+}
+
+.home-run-ball::before,
+.home-run-ball::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    width: 13px;
+    height: 36px;
+    border-left: 3px dashed #c93636;
+    border-radius: 50%;
+}
+
+.home-run-ball::before {
+    left: 3px;
+    transform: rotate(28deg);
+}
+
+.home-run-ball::after {
+    right: 3px;
+    transform: scaleX(-1) rotate(28deg);
+}
+
+@keyframes home-run-ball-flight {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(25vh) scale(0.12) rotate(0deg);
+    }
+    18% {
+        opacity: 1;
+    }
+    65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(-4vh) scale(5) rotate(540deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(-125vh) scale(18) rotate(1200deg);
+    }
 }
 
 .score-table {

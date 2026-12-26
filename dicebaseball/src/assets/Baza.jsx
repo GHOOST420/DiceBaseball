@@ -296,6 +296,13 @@ function Baza({ baze, setBaze }) {
                 ))}
             </div>
         )}
+        {imePoziva === "HOME RUN" && (
+            <div
+                className="home-run-ball"
+                key={`home-run-${valDice.join("-")}`}
+                aria-hidden="true"
+            />
+        )}
         <div className="scoreboard">
             <div className="team-score">
                 <input
