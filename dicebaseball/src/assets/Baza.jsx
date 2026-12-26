@@ -356,7 +356,7 @@ function Baza({ baze, setBaze }) {
       <p className="call-result">{imePoziva}</p>
       <div className="game-controls">
           <button onClick={() => (diceRoll())} disabled={bacanje || computerIsAtBat || moveRequired}>THROW DICES</button>
-          <button onClick={() => (runner())} disabled={computerIsAtBat}>MOVE</button>
+          <button onClick={() => (runner())} disabled={computerIsAtBat || !moveRequired}>MOVE</button>
       </div>
         <div className="dice-container">
             {valDice.map((value, index) => (
