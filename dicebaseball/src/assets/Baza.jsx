@@ -54,6 +54,18 @@ function Baza({ baze, setBaze }) {
     const [devetinaPoints, setDevetinaPoints] = useState([]);
     const [checkouts, setChecks] = useState(0);
     const [GameOVer, setGover] = useState(false);
+    const [showConfetti, setShowConfetti] = useState(false);
+
+    useEffect(() => {
+        if (rezultat1 === 0 && rezultat2 === 0) {
+            return;
+        }
+
+        setShowConfetti(true);
+        const confettiTimer = setTimeout(() => setShowConfetti(false), 3500);
+
+        return () => clearTimeout(confettiTimer);
+    }, [rezultat1, rezultat2]);
 
 
 
@@ -268,6 +280,22 @@ function Baza({ baze, setBaze }) {
     }, [computerIsAtBat, GameOVer, bacanje, imePoziva, computerTurnTick]);
      
      return (<>
+        {showConfetti && (
+            <div className="confetti-container" aria-hidden="true">
+                {Array.from({ length: 90 }, (_, index) => (
+                    <span
+                        className="confetti"
+                        key={index}
+                        style={{
+                            left: `${(index * 37) % 100}%`,
+                            backgroundColor: ["#f4c95d", "#e85d75", "#69d2e7", "#90ee90", "#ffffff"][index % 5],
+                            animationDelay: `${(index % 18) * 0.08}s`,
+                            animationDuration: `${2.4 + (index % 8) * 0.15}s`,
+                        }}
+                    />
+                ))}
+            </div>
+        )}
         <div className="scoreboard">
             <div className="team-score">
                 <input
